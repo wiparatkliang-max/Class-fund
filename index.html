@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="CLASS FUND ระบบจัดการเงินและตรวจสอบการชำระเงินของห้องเรียน">
+
+    <title>CLASS FUND | ระบบจัดการเงินห้องเรียน</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =================================
+         SIDEBAR
+    ================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                CF
+            </div>
+
+            <div>
+                <h2>CLASS <span>FUND</span></h2>
+                <p>Classroom Finance</p>
+            </div>
+
+        </div>
+
+        <div class="menu-label">
+            MAIN MENU
+        </div>
+
+        <nav class="nav-menu">
+
+            <button class="nav-item active" data-page="dashboard">
+                <span>▦</span>
+                Dashboard
+            </button>
+
+            <button class="nav-item" data-page="students">
+                <span>♙</span>
+                นักเรียน
+            </button>
+
+            <button class="nav-item" data-page="weekly-bills">
+                <span>▤</span>
+                รายการเก็บเงิน
+            </button>
+
+            <button class="nav-item" data-page="payments">
+                <span>฿</span>
+                การชำระเงิน
+            </button>
+
+            <button class="nav-item" data-page="reports">
+                <span>▥</span>
+                รายงาน
+            </button>
+
+            <button class="nav-item" data-page="settings">
+                <span>⚙</span>
+                ตั้งค่า
+            </button>
+
+        </nav>
+
+        <!-- Sidebar Bottom -->
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-card">
+
+                <div class="admin-avatar">
+                    A
+                </div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <p>เหรัญญิกห้องเรียน</p>
+                </div>
+
+            </div>
+
+            <p class="sidebar-version">
+                CLASS FUND v1.1
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =================================
+         MAIN CONTENT
+    ================================== -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="เปิดเมนู">
+                    ☰
+                </button>
+
+                <div>
+                    <h1 id="pageTitle">
+                        Dashboard
+                    </h1>
+
+                    <p id="pageSubtitle">
+                        ภาพรวมการเงินของห้องเรียน
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="status-indicator"></div>
+
+                <span>Local Storage Mode</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================
+             DYNAMIC PAGE CONTENT
+        ================================== -->
+
+        <div class="content" id="pageContent">
+
+
+            <!-- DASHBOARD SUMMARY -->
+
+            <section class="summary-grid">
+
+                <!-- Total Amount -->
+
+                <div class="summary-card">
+
+                    <div class="card-top">
+
+                        <span>
+                            ยอดเงินที่ต้องเก็บ
+                        </span>
+
+                        <div class="card-icon green">
+                            ฿
+                        </div>
+
+                    </div>
+
+                    <h2 id="totalAmount">
+                        0 ฿
+                    </h2>
+
+                    <p>
+                        กำลังคำนวณข้อมูล...
+                    </p>
+
+                </div>
+
+
+                <!-- Collected Amount -->
+
+                <div class="summary-card">
+
+                    <div class="card-top">
+
+                        <span>
+                            ยอดเงินที่เก็บได้
+                        </span>
+
+                        <div class="card-icon blue">
+                            ↗
+                        </div>
+
+                    </div>
+
+                    <h2 id="collectedAmount">
+                        0 ฿
+                    </h2>
+
+                    <p class="positive">
+                        รับชำระแล้ว
+                    </p>
+
+                </div>
+
+
+                <!-- Unpaid Amount -->
+
+                <div class="summary-card">
+
+                    <div class="card-top">
+
+                        <span>
+                            ยังไม่ชำระ
+                        </span>
+
+                        <div class="card-icon orange">
+                            !
+                        </div>
+
+                    </div>
+
+                    <h2 id="unpaidAmount">
+                        0 ฿
+                    </h2>
+
+                    <p>
+                        ยอดเงินที่ยังค้างอยู่
+                    </p>
+
+                </div>
+
+
+                <!-- Payment Status -->
+
+                <div class="summary-card">
+
+                    <div class="card-top">
+
+                        <span>
+                            สถานะการชำระ
+                        </span>
+
+                        <div class="card-icon purple">
+                            ♙
+                        </div>
+
+                    </div>
+
+                    <h2>
+                        <span id="paidCount">0</span>
+                        <small> / 36 คน</small>
+                    </h2>
+
+                    <p>
+                        ชำระเงินแล้ว
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 PAYMENT PROGRESS
+            ================================== -->
+
+            <section class="panel progress-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h3>
+                            ความคืบหน้าการเก็บเงิน
+                        </h3>
+
+                        <p>
+                            สรุปสถานะการชำระเงิน
+                        </p>
+
+                    </div>
+
+                    <span
+                        class="progress-percent"
+                        id="progressPercent">
+                        0%
+                    </span>
+
+                </div>
+
+
+                <div class="progress-track">
+
+                    <div
+                        class="progress-fill"
+                        id="progressFill">
+                    </div>
+
+                </div>
+
+
+                <div class="progress-info">
+
+                    <span>
+                        จ่ายแล้ว
+                        <strong id="progressPaid">0 คน</strong>
+                    </span>
+
+                    <span>
+                        ยังไม่จ่าย
+                        <strong id="progressUnpaid">0 คน</strong>
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 STUDENT PAYMENT TABLE
+            ================================== -->
+
+            <section class="panel">
+
+                <div class="panel-heading table-heading">
+
+                    <div>
+
+                        <h3>
+                            สถานะการชำระเงิน
+                        </h3>
+
+                        <p>
+                            รายชื่อนักเรียนประจำห้อง
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="view-all-btn"
+                        id="viewAllStudents">
+                        ดูทั้งหมด →
+                    </button>
+
+                </div>
+
+
+                <!-- Search and Filter -->
+
+                <div class="table-tools">
+
+                    <div class="search-box">
+
+                        <span>⌕</span>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="ค้นหาชื่อหรือเลขที่..."
+                            autocomplete="off">
+
+                    </div>
+
+
+                    <select id="statusFilter">
+
+                        <option value="all">
+                            ทั้งหมด
+                        </option>
+
+                        <option value="paid">
+                            จ่ายแล้ว
+                        </option>
+
+                        <option value="unpaid">
+                            ยังไม่จ่าย
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Table -->
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>เลขที่</th>
+
+                                <th>ชื่อนักเรียน</th>
+
+                                <th>จำนวนเงิน</th>
+
+                                <th>วันที่ชำระ</th>
+
+                                <th>สถานะ</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="studentTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <p class="table-note" id="tableNote">
+                    ข้อมูลการชำระเงินของนักเรียน
+                </p>
+
+            </section>
+
+        </div>
+
+
+        <!-- =================================
+             FOOTER
+        ================================== -->
+
+        <footer class="footer">
+
+            CLASS FUND © 2026
+
+            <span>
+                Classroom Finance Management
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- =================================
+     JAVASCRIPT
+================================== -->
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
